@@ -1,0 +1,17 @@
+<effect id="gripcut_vignette" name="Vinheta" desc="Escurece suavemente as bordas do quadro." category="stylize">
+  <params>
+    <texture id="inputImg" src="content" />
+    <slider id="strength" label="Intensidade" default="0.35" min="0.0" max="1.0" step="0.01" />
+    <slider id="softness" label="Suavidade" default="0.55" min="0.05" max="1.0" step="0.01" />
+  </params>
+  <shader><![CDATA[
+void main() {
+    vec4 color = texture(inputImg, acScreenNorm);
+    vec2 p = (acScreenNorm - vec2(0.5)) * vec2(acAspect, 1.0);
+    float d = length(p) * 1.41421356;
+    float mask = smoothstep(1.0 - softness, 1.0, d);
+    float shade = 1.0 - clamp(mask * strength, 0.0, 1.0);
+    fragColor = vec4(color.rgb * shade, color.a);
+}
+  ]]></shader>
+</effect>
